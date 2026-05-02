@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Pyari Streak ❤️</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --dark-pink: #1a000a;
+            --mid-pink: #4a0026;
+            --neon-pink: #ff2d55;
+            --accent-pink: #ff85a1;
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--mid-pink) 0%, var(--dark-pink) 100%);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .dashboard {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            padding: 40px 20px;
+            border-radius: 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 350px;
+            border: 1px solid rgba(255, 45, 85, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin: 0;
+            color: var(--neon-pink);
+            text-shadow: 0 0 15px rgba(255, 45, 85, 0.6);
+        }
+
+        .names {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            color: var(--accent-pink);
+        }
+
+        .streak-circle {
+            width: 210px;
+            height: 210px;
+            border: 4px solid var(--neon-pink);
+            border-radius: 50%;
+            margin: 25px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(255,45,85,0.15) 0%, transparent 70%);
+            box-shadow: 0 0 40px rgba(255, 45, 85, 0.3), inset 0 0 20px rgba(255, 45, 85, 0.2);
+        }
+
+        .streak-num {
+            font-size: 5.8rem;
+            font-weight: 800;
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .heart {
+            font-size: 2.2rem;
+            margin-top: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .record-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .btn-break {
+            background: transparent;
+            color: var(--accent-pink);
+            border: 1px solid var(--accent-pink);
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 35px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-break:active { background: rgba(255, 45, 85, 0.2); transform: scale(0.95); }
+
+        .input-group {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 6px 0;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--mid-pink);
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .confirm-btn {
+            background: var(--neon-pink);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            width: 93%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard" id="mainCard">
+        <h1>Pyari Streak</h1>
+        <div class="names">
+            <span>MAULIK</span>
+            <span>MANSI</span>
+        </div>
+
+        <div class="streak-circle">
+            <div class="streak-num" id="currCount">--</div>
+            <div class="heart">💗</div>
+        </div>
+
+        <div class="record-box">
+            Best Record: <span id="bestCount" style="color:var(--neon-pink); font-weight: 800;">--</span> days 💝
+        </div>
+
+        <br>
+        <button class="btn-break" onclick="document.getElementById('resetInput').style.display='block'">Break Heart 💔</button>
+
+        <div id="resetInput" class="input-group">
+            <input type="password" id="p1" placeholder="Maulik's Password">
+            <input type="password" id="p2" placeholder="Mansi's Password">
+            <button class="confirm-btn" onclick="executeReset()">Reset Journey</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbyhWu65riWSdwVDAmfKJDI8UgII-d9WTwTEJFl2c7Idp4iBQcoYYNMvjWFKzyA9YKk/exec";
+
+        async function fetchStreak() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                
+                const startDate = new Date(data.startDate);
+                const diff = Math.floor((new Date() - startDate) / (1000 * 60 * 60 * 24));
+                
+                document.getElementById('currCount').innerText = diff;
+                document.getElementById('bestCount').innerText = data.bestStreak;
+
+                // Morning Greeting & Celebration
+                const today = new Date().toDateString();
+                if (localStorage.getItem('streak_greet') !== today) {
+                    setTimeout(() => {
+                        confetti({ particleCount: 150, spread: 70, colors: ['#ff2d55', '#ff85a1', '#ffffff'] });
+                        alert(`Good Morning! ❤️\nPyari Streak: ${diff} Days`);
+                        localStorage.setItem('streak_greet', today);
+                    }, 1000);
+                }
+            } catch (err) {
+                console.error("Fetch failed", err);
+                document.getElementById('currCount').innerText = "!";
+            }
+        }
+
+        async function executeReset() {
+            const pass1 = document.getElementById('p1').value;
+            const pass2 = document.getElementById('p2').value;
+            
+            if(!pass1 || !pass2) return alert("Dono passwords bhariye!");
+
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                body: JSON.stringify({ action: "reset_streak", pass1, pass2 })
+            });
+            
+            const result = await response.text();
+            if (result === "Success") {
+                alert("Nayi shuruat! Streak reset ho gayi.");
+                location.reload();
+            } else {
+                alert("Password galat hai!");
+            }
+        }
+
+        window.onload = fetchStreak;
+    </script>
+</body>
+</html>
