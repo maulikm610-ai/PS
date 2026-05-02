@@ -1,0 +1,16 @@
+{
+  "short_name": "Pyari Streak",
+  "name": "Maulik & Mansi Pyari Streak",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/833/833472.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#1a000a",
+  "display": "standalone",
+  "scope": "./",
+  "theme_color": "#ff2d55"
+}
